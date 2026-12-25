@@ -1,11 +1,11 @@
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { STATUS } from '../api.js'
 
-export const spring = { type: 'spring', stiffness: 380, damping: 30 } // rubber-band feel
+export const spring = { type: 'spring', stiffness: 380, damping: 30 }
 export const softSpring = { type: 'spring', stiffness: 260, damping: 26 }
 
 export function Logo({ dark = false, size = 'md' }) {
-  const h = size === 'lg' ? 'h-14' : 'h-12'
+  const h = size === 'lg' ? 'h-12' : size === 'sm' ? 'h-9' : 'h-10'
   return (
     <img
       src={dark ? '/brand/logo-white-1024.png' : '/brand/logo-dark-1024.png'}
@@ -15,16 +15,15 @@ export function Logo({ dark = false, size = 'md' }) {
   )
 }
 
-/* Principle 3: crossfade icons with blur */
 export function CrossfadeIcon({ show, a, b }) {
   const reduce = useReducedMotion()
   return (
     <span className="relative inline-flex h-6 w-6 items-center justify-center" aria-hidden="true">
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={show ? 'b' : 'a'} className="inline-flex"
-          initial={{ opacity: 0, filter: reduce ? 'none' : 'blur(6px)', scale: 0.8, rotate: -30 }}
-          animate={{ opacity: 1, filter: 'blur(0px)', scale: 1, rotate: 0 }}
-          exit={{ opacity: 0, filter: reduce ? 'none' : 'blur(6px)', scale: 0.8, rotate: 30 }}
+          initial={{ opacity: 0, scale: 0.85, rotate: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          exit={{ opacity: 0, scale: 0.85, rotate: 20 }}
           transition={{ duration: reduce ? 0 : 0.18 }}>
           {show ? b : a}
         </motion.span>
@@ -36,8 +35,8 @@ export function CrossfadeIcon({ show, a, b }) {
 export function StatusBadge({ status, pulse = false }) {
   const s = STATUS[status] || STATUS.available
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${s.badge} ${pulse ? 'pulse-once' : ''}`}>
-      <span className={`h-2 w-2 rounded-full ${s.dot} ${status === 'available' ? 'animate-pulse' : ''}`} />
+    <span className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[11px] font-semibold ${s.badge} ${pulse ? 'pulse-once' : ''}`}>
+      <span className={`h-1.5 w-1.5 flex-none ${s.dot} ${status === 'available' ? 'animate-pulse' : ''}`} />
       {s.label}
     </span>
   )
@@ -49,11 +48,11 @@ export function Spinner({ label }) {
 
 export function VehicleSkeleton() {
   return (
-    <div className="overflow-hidden border border-neutral-200 bg-white" aria-hidden="true">
-      <div className="skeleton h-44 rounded-none" />
-      <div className="space-y-3 p-4">
-        <div className="skeleton h-5 w-2/3" /><div className="skeleton h-4 w-1/2" />
-        <div className="skeleton h-4 w-3/4" /><div className="skeleton h-12 w-full" />
+    <div className="border border-neutral-200 bg-white" aria-hidden="true">
+      <div className="skeleton aspect-[16/10] w-full" />
+      <div className="space-y-2.5 p-4">
+        <div className="skeleton h-4 w-2/3" /><div className="skeleton h-3.5 w-1/2" />
+        <div className="skeleton h-3.5 w-3/4" /><div className="skeleton h-10 w-full" />
       </div>
     </div>
   )
@@ -61,18 +60,18 @@ export function VehicleSkeleton() {
 
 export function ErrorRetry({ message, onRetry }) {
   return (
-    <div className="border border-neutral-200 bg-white p-8 text-center" role="alert">
-      <p className="mt-3 font-bold text-neutral-900">Couldn’t load right now</p>
+    <div className="border border-neutral-200 bg-white p-6 text-center" role="alert">
+      <p className="font-semibold text-neutral-900">Couldn’t load right now</p>
       <p className="mt-1 text-sm text-neutral-500">{message}</p>
-      <button onClick={onRetry} className="mt-5 min-h-12 rounded-[4px] bg-neutral-950 px-6 font-semibold text-white active:scale-95 transition">
+      <button onClick={onRetry} className="btn btn-dark btn-sm mt-4">
         Try again
       </button>
     </div>
   )
 }
 
-export const inputCls = 'w-full min-h-12 rounded-[4px] border border-neutral-300 bg-white px-3.5 py-2.5 text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-950 focus:outline-none'
-export const labelCls = 'mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-500'
+export const inputCls = 'w-full min-h-11 border border-neutral-300 bg-white px-3 py-2 text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none'
+export const labelCls = 'mb-1 block text-[13px] font-semibold text-neutral-700'
 export function FieldError({ children }) {
-  return children ? <p className="mt-1.5 text-sm font-medium text-rose-600" role="alert">{children}</p> : null
+  return children ? <p className="mt-1 text-[13px] font-medium text-rose-600" role="alert">{children}</p> : null
 }
