@@ -1,12 +1,109 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowRight, BadgeCheck, CalendarDays, Clock, IdCard, KeyRound, MapPin,
+  ArrowRight, BadgeCheck, CalendarDays, ChevronLeft, ChevronRight, Clock, IdCard, KeyRound, MapPin,
   MessageCircle, Phone, Plane, ShieldCheck, Wallet,
 } from 'lucide-react'
 import { inr, telHref, waHref } from '../../api.js'
 import { ErrorRetry, VehicleSkeleton } from '../../components/ui.jsx'
 import {
-  AREAS, CarCard, Eyebrow, FAQS, FaqList, Reveal, SectionHead, useSite, waText, usePageTitle } from './shared.jsx'
+  AREAS, CarCard, CountUp, Eyebrow, FAQS, FaqList, Reveal, SectionHead, useSite, waText, usePageTitle,
+} from './shared.jsx'
+
+const HERO_SLIDES = [
+  {
+    src: '/images/airport-delivery.webp',
+    alt: 'Rental car delivered at Calicut International Airport',
+    caption: 'Delivery at Calicut International Airport, your home or hotel — wherever you need the car.',
+  },
+  {
+    src: '/images/fleet-lineup.webp',
+    alt: 'V4 Cab self-drive fleet lineup in Calicut',
+    caption: 'Clean, checked cars — from compact hatchbacks to 7-seater SUVs.',
+  },
+  {
+    src: '/images/key-handover.webp',
+    alt: 'Direct key handover at arrivals or doorstep',
+    caption: 'Direct key handover at arrivals or your doorstep — no counter, no queue.',
+  },
+  {
+    src: '/images/self-drive.webp',
+    alt: 'Self-drive rental car on the road in Kerala',
+    caption: 'Self-drive freedom across Calicut, Wayanad, and beyond.',
+  },
+]
+
+function HeroSlider() {
+  const [idx, setIdx] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused) return
+    const id = setInterval(() => setIdx((i) => (i + 1) % HERO_SLIDES.length), 4500)
+    return () => clearInterval(id)
+  }, [paused])
+
+  const slide = HERO_SLIDES[idx]
+  const prev = () => setIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+  const next = () => setIdx((i) => (i + 1) % HERO_SLIDES.length)
+
+  return (
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="relative aspect-[16/10] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            width="1280"
+            height="720"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            initial={{ opacity: 0, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="h-full w-full object-cover"
+          />
+        </AnimatePresence>
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/60 via-black/20 to-transparent px-3 pb-3 pt-8">
+          <div className="flex gap-1.5">
+            {HERO_SLIDES.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                aria-label={`Slide ${i + 1}`}
+                onClick={() => setIdx(i)}
+                className={`h-1.5 transition-all ${i === idx ? 'w-7 bg-[#9a7a3f]' : 'w-3 bg-white/60 hover:bg-white'}`}
+              />
+            ))}
+          </div>
+          <div className="flex gap-1">
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={prev}
+              className="inline-flex h-8 w-8 items-center justify-center border border-white/30 bg-black/50 text-white hover:bg-black/80"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={next}
+              className="inline-flex h-8 w-8 items-center justify-center border border-white/30 bg-black/50 text-white hover:bg-black/80"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <p className="meta mt-2">{slide.caption}</p>
+    </div>
+  )
+}
 
 function Hero() {
   const { settings, vehicles } = useSite()
@@ -14,10 +111,10 @@ function Hero() {
   const from = vehicles?.length ? Math.min(...vehicles.map((v) => v.pricePerDay)) : null
   const depositFrom = vehicles?.length ? Math.min(...vehicles.map((v) => v.deposit)) : null
   const facts = [
-    ['Cars from', from ? `${inr(from)} /day` : '—', 'Km included every day'],
-    ['Available now', available != null ? `${available} of ${vehicles.length} cars` : '—', 'Updated by our team'],
+    ['Cars from', from ? <><CountUp value={from} format={(n) => inr(Math.round(n))} /> /day</> : '—', 'Km included every day'],
+    ['Available now', available != null ? <><CountUp value={available} /> of <CountUp value={vehicles.length} /> cars</> : '—', 'Updated by our team'],
     ['Airport delivery', '24×7 with booking', 'We meet you at arrivals'],
-    ['Deposit from', depositFrom ? inr(depositFrom) : '—', 'Fully refundable'],
+    ['Deposit from', depositFrom ? <CountUp value={depositFrom} format={(n) => inr(Math.round(n))} /> : '—', 'Fully refundable'],
   ]
   return (
     <section className="border-b border-neutral-200 bg-white">
@@ -51,11 +148,7 @@ function Hero() {
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
-            <img src="/images/airport-delivery.webp" width="1280" height="720"
-              alt="Rental car delivered at Calicut International Airport"
-              loading="eager" fetchPriority="high" decoding="async"
-              className="aspect-[16/10] w-full border border-neutral-200 object-cover" />
-            <p className="meta mt-2">Delivery at Calicut International Airport, your home or hotel — wherever you need the car.</p>
+            <HeroSlider />
           </Reveal>
         </div>
         <dl className="mt-10 grid grid-cols-2 border border-neutral-200 bg-paper lg:grid-cols-4">

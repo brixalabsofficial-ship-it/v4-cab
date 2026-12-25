@@ -37,7 +37,7 @@ function Header() {
       <div className="glass-light border-b border-neutral-200">
         <div className="container-x flex h-14 items-center justify-between gap-4">
           <Link to="/" aria-label={`${settings.businessName} home`} className="flex-none">
-            <Logo size="sm" />
+            <Logo size="lg" />
           </Link>
           <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
             {NAV.map((n) => (
