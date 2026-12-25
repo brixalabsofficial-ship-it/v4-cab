@@ -5,26 +5,13 @@ export const spring = { type: 'spring', stiffness: 380, damping: 30 } // rubber-
 export const softSpring = { type: 'spring', stiffness: 260, damping: 26 }
 
 export function Logo({ dark = false, size = 'md' }) {
-  const h = size === 'lg' ? 'h-12' : 'h-10'
-  const c = dark ? '#ffffff' : '#0a0a0a'
+  const h = size === 'lg' ? 'h-14' : 'h-12'
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <svg viewBox="0 0 240 170" className={`${h} w-auto flex-none`} aria-hidden="true">
-        <path d="M8,58 C75,0 165,2 232,44" fill="none" stroke={c} strokeWidth="9" strokeLinecap="round" />
-        <path d="M24,46 C85,-8 160,-6 220,32" fill="none" stroke="#c6a15b" strokeWidth="4.5" strokeLinecap="round" />
-        <path d="M84,40 C112,14 148,14 188,36" fill="none" stroke={c} strokeWidth="4.5" strokeLinecap="round" />
-        <text x="120" y="162" textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontSize="118" fontWeight="800" fill={c}>V4</text>
-      </svg>
-      <span className="leading-none">
-        <span className={`block text-xl font-black tracking-tight ${dark ? 'text-white' : 'text-neutral-900'}`}>
-          CAB
-        </span>
-        <span className="mt-1 block h-[2px] w-7 bg-[#c6a15b]" />
-        <span className={`mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] ${dark ? 'text-neutral-400' : 'text-neutral-500'}`}>
-          Self-drive rentals
-        </span>
-      </span>
-    </span>
+    <img
+      src={dark ? '/brand/logo-white-1024.png' : '/brand/logo-dark-1024.png'}
+      alt="V4 Cab Rentals"
+      className={`${h} w-auto flex-none object-contain`}
+    />
   )
 }
 
