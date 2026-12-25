@@ -26,14 +26,14 @@ export default function AdminSettings() {
     } catch (err) { toast.error(err.message) } finally { setBusy(false) }
   }
 
-  if (error) return <p className="rounded-2xl bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
+  if (error) return <p className="rounded-[4px] bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
   if (!form) return <div aria-label="Loading settings"><div className="skeleton h-9 w-40" /><div className="skeleton mt-5 h-96" /></div>
 
   return (
     <div className="max-w-3xl">
       <h1 className="text-2xl font-black tracking-tight md:text-3xl">Settings</h1>
       <p className="mt-1 text-neutral-500">Business details shown on the website. Changes go live instantly after saving.</p>
-      <form onSubmit={submit} className="mt-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+      <form onSubmit={submit} className="mt-5 rounded-[4px] bg-white p-5 border border-neutral-200">
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Business name" k="businessName" value={form.businessName} onChange={set('businessName')} placeholder="V4 Cab" />
           <F label="Tagline" k="tagline" value={form.tagline} onChange={set('tagline')} placeholder="Your ride, one call away" />
@@ -49,7 +49,7 @@ export default function AdminSettings() {
           <F label="Email" k="email" value={form.email} onChange={set('email')} placeholder="hello@v4cab.in" inputMode="email" />
           <F label="Service area" k="serviceArea" value={form.serviceArea} onChange={set('serviceArea')} placeholder="Calicut, Wayanad, airport drops…" />
           <div className="sm:col-span-2"><F label="Address" k="address" value={form.address} onChange={set('address')} placeholder="Shop address shown in footer" /></div>
-          <div className="sm:col-span-2"><F label="Homepage headline" k="heroTitle" value={form.heroTitle} onChange={set('heroTitle')} placeholder="Book a cab in one call" /></div>
+          <div className="sm:col-span-2"><F label="Homepage headline" k="heroTitle" value={form.heroTitle} onChange={set('heroTitle')} placeholder="Your rental car, delivered to you." /></div>
           <div className="sm:col-span-2">
             <label className={labelCls} htmlFor="set-heroSubtitle">Homepage sub-text</label>
             <textarea id="set-heroSubtitle" rows="2" className={inputCls} value={form.heroSubtitle} onChange={set('heroSubtitle')} />

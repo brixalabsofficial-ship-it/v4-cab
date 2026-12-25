@@ -17,9 +17,9 @@ Admin → Settings or Admin → Vehicles.
 ## Vehicles (for each vehicle)
 - [ ] ★ Vehicle name + type (Hatchback / Sedan / SUV / MUV / Luxury / Tempo Traveller)
 - [ ] ★ Seats, fuel, manual/automatic, AC or not, luggage capacity
-- [ ] ★ Price per km
+- [ ] ★ Price per day
 - [ ] ★ Minimum km per day
-- [ ] ★ Driver allowance (bata) per day
+- [ ] ★ Refundable deposit (deposit) per day
 - [ ] Extra hour rate
 - [ ] ★ Photo of the actual vehicle (WhatsApp photo is fine — we host/link it)
 - [ ] Features to highlight (Fastag, captain seats, etc.)

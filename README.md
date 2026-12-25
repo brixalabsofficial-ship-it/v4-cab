@@ -1,7 +1,7 @@
 # V4 Cab
 
-Mobile-first cab listing website for **V4 Cab**: customers see available vehicles,
-live availability status and clear per-km prices, then inquire directly by
+Mobile-first self-drive rental car website for **V4 Cab**: customers see available vehicles,
+live availability status and clear per-day prices, then inquire directly by
 **Call / WhatsApp**. No customer login, no online booking/payment — by design,
 so it stays simple and cheap to run.
 

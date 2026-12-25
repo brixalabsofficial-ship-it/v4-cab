@@ -41,8 +41,8 @@ type Row = Record<string, unknown>
 const vehicleOut = (v: Row) => ({
   id: v.id, name: v.name, type: v.type, seats: Number(v.seats), fuel: v.fuel,
   transmission: v.transmission, ac: Boolean(Number(v.ac)), luggage: Number(v.luggage),
-  imageUrl: v.image_url, pricePerKm: Number(v.price_per_km), minKm: Number(v.min_km),
-  driverAllowance: Number(v.driver_allowance), extraHourRate: Number(v.extra_hour_rate),
+  imageUrl: v.image_url, pricePerDay: Number(v.price_per_km), kmPerDay: Number(v.min_km),
+  deposit: Number(v.driver_allowance), extraKmRate: Number(v.extra_hour_rate),
   features: v.features, status: v.status, availableFrom: v.available_from,
   statusNote: v.status_note, active: Boolean(Number(v.active)), sortOrder: Number(v.sort_order),
   createdAt: v.created_at, updatedAt: v.updated_at,
@@ -154,10 +154,10 @@ const vehicleSchema = z.object({
   ac: z.boolean().default(true),
   luggage: z.coerce.number().int().min(0).max(30).default(2),
   imageUrl: z.string().trim().max(600).default('').refine((v) => v === '' || /^https?:\/\//.test(v), 'Image must be a valid URL'),
-  pricePerKm: z.coerce.number().min(0).max(10000),
-  minKm: z.coerce.number().int().min(0).max(10000).default(0),
-  driverAllowance: z.coerce.number().min(0).max(100000).default(0),
-  extraHourRate: z.coerce.number().min(0).max(100000).default(0),
+  pricePerDay: z.coerce.number().min(0).max(10000),
+  kmPerDay: z.coerce.number().int().min(0).max(10000).default(0),
+  deposit: z.coerce.number().min(0).max(100000).default(0),
+  extraKmRate: z.coerce.number().min(0).max(100000).default(0),
   features: z.string().trim().max(400).default(''),
   status: z.enum(['available', 'on_trip', 'booked', 'maintenance']).default('available'),
   availableFrom: z.string().max(40).default(''),
@@ -167,7 +167,7 @@ const vehicleSchema = z.object({
 })
 const vehicleCols = (b: z.infer<typeof vehicleSchema>) => [
   b.name, b.type, b.seats, b.fuel, b.transmission, b.ac ? 1 : 0, b.luggage, b.imageUrl,
-  b.pricePerKm, b.minKm, b.driverAllowance, b.extraHourRate, b.features, b.status,
+  b.pricePerDay, b.kmPerDay, b.deposit, b.extraKmRate, b.features, b.status,
   b.status === 'available' ? '' : b.availableFrom, b.status === 'available' ? '' : b.statusNote,
   b.active ? 1 : 0, b.sortOrder,
 ]

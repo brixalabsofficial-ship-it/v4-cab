@@ -4,13 +4,13 @@
 
 **To:** V4 Cab
 **From:** Brixalabs
-**Subject:** Cab listing website with admin panel
+**Subject:** Self-drive rental car website with admin panel
 
 ## What you get
 
 - Mobile-first website with your new V4 Cab logo and branding
 - Vehicle listing with photos, seats/fuel/AC details, **live availability
-  status** (Available / On trip / Booked / Maintenance) and **per-km prices**
+  status** (Available / On trip / Booked / Maintenance) and **per-day prices**
 - Customers inquire directly by **Call / WhatsApp** — no sign-up needed
 - Inquiry form that saves the enquiry and opens WhatsApp with details ready
 - **Admin panel** (works on mobile): add/edit vehicles, update availability

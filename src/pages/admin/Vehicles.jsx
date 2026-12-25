@@ -6,11 +6,11 @@ import Swal from 'sweetalert2'
 import { api, inr, fmtDateTime, STATUS } from '../../api.js'
 import { StatusBadge, Spinner, CrossfadeIcon, softSpring, spring, inputCls, labelCls, FieldError } from '../../components/ui.jsx'
 
-const TYPES = ['Hatchback', 'Sedan', 'SUV', 'MUV', 'Luxury', 'Tempo Traveller']
+const TYPES = ['Hatchback', 'Sedan', 'SUV', 'MUV', 'Luxury']
 const FUELS = ['Petrol', 'Diesel', 'CNG', 'Electric', 'Hybrid']
 const EMPTY = {
   name: '', type: 'Sedan', seats: 4, fuel: 'Petrol', transmission: 'Manual', ac: true, luggage: 2,
-  imageUrl: '', pricePerKm: '', minKm: 100, driverAllowance: 350, extraHourRate: 150,
+  imageUrl: '', pricePerDay: '', kmPerDay: 200, deposit: 5000, extraKmRate: 10,
   features: '', status: 'available', availableFrom: '', statusNote: '', active: true, sortOrder: 0,
 }
 const toLocalInput = (iso) => {
@@ -97,11 +97,11 @@ export default function AdminVehicles() {
       </div>
 
       {error ? (
-        <p className="mt-5 rounded-2xl bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
+        <p className="mt-5 rounded-[4px] bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
       ) : vehicles === null ? (
         <div className="mt-5 grid gap-3" aria-label="Loading vehicles">{[1, 2, 3].map((i) => <div key={i} className="skeleton h-36" />)}</div>
       ) : filtered.length === 0 ? (
-        <div className="mt-5 rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5">
+        <div className="mt-5 rounded-[4px] bg-white p-8 text-center border border-neutral-200">
           <Car className="mx-auto h-12 w-12 text-neutral-300" />
           <p className="mt-3 text-lg font-black">No vehicles here</p>
           <p className="text-neutral-500">Add your first vehicle to show it on the website.</p>
@@ -111,15 +111,15 @@ export default function AdminVehicles() {
           <AnimatePresence mode="popLayout">
             {filtered.map((v) => (
               <motion.li key={v.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
-                transition={softSpring} className={`rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5 ${v.active ? '' : 'opacity-60'}`}>
+                transition={softSpring} className={`rounded-[4px] bg-white p-4 border border-neutral-200 ${v.active ? '' : 'opacity-60'}`}>
                 <div className="flex gap-3">
                   {v.imageUrl
-                    ? <img src={v.imageUrl} alt="" className="h-20 w-24 flex-none rounded-2xl object-cover" loading="lazy" />
-                    : <span className="flex h-20 w-24 flex-none items-center justify-center rounded-2xl bg-neutral-900"><Car className="h-9 w-9 text-[#f5b301]" /></span>}
+                    ? <img src={v.imageUrl} alt="" className="h-20 w-24 flex-none rounded-[4px] object-cover" loading="lazy" />
+                    : <span className="flex h-20 w-24 flex-none items-center justify-center rounded-[4px] bg-neutral-900"><Car className="h-9 w-9 text-[#f5b301]" /></span>}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-lg font-black">{v.name}</p>
                     <p className="text-sm font-semibold text-neutral-500">{v.type} • {v.seats} seats • {v.fuel} • {v.ac ? 'AC' : 'Non-AC'}</p>
-                    <p className="mt-0.5 font-black">{inr(v.pricePerKm)}/km <span className="text-sm font-semibold text-neutral-500">min {v.minKm} km • bata {inr(v.driverAllowance)}</span></p>
+                    <p className="mt-0.5 font-black">{inr(v.pricePerDay)}/day <span className="text-sm font-semibold text-neutral-500">{v.kmPerDay} km/day • deposit {inr(v.deposit)}</span></p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <StatusBadge status={v.status} pulse={pulseId === v.id} />
                       {!v.active && <span className="rounded-full bg-neutral-200 px-2.5 py-1 text-xs font-black">Hidden from site</span>}
@@ -132,7 +132,7 @@ export default function AdminVehicles() {
                   {Object.entries(STATUS).map(([k, s]) => (
                     <button key={k} aria-pressed={v.status === k}
                       onClick={() => k === 'available' ? setStatus(v, k) : setStatusFor({ vehicle: v, status: k })}
-                      className={`flex min-h-11 items-center justify-center gap-1 rounded-xl px-1 text-[13px] font-black transition active:scale-95 ${v.status === k ? 'bg-neutral-900 text-[#f5b301]' : 'bg-neutral-100 text-neutral-600'}`}>
+                      className={`flex min-h-11 items-center justify-center gap-1 rounded-[4px] px-1 text-[13px] font-black transition active:scale-95 ${v.status === k ? 'bg-neutral-900 text-[#f5b301]' : 'bg-neutral-100 text-neutral-600'}`}>
                       {v.status === k && <Check className="h-4 w-4 flex-none" />}
                       <span className="truncate">{s.label.replace(' now', '')}</span>
                     </button>
@@ -140,11 +140,11 @@ export default function AdminVehicles() {
                 </div>
                 <div className="mt-2 flex gap-2">
                   <button onClick={() => setEditing({ ...v, availableFrom: toLocalInput(v.availableFrom) })}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#f5b301]/20 font-black active:scale-95 transition">
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#f5b301]/20 font-black active:scale-95 transition">
                     <Pencil className="h-4 w-4" /> Edit
                   </button>
                   <button onClick={() => remove(v)} aria-label={`Delete ${v.name}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-rose-50 px-4 font-black text-rose-700 active:scale-95 transition">
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-rose-50 px-4 font-black text-rose-700 active:scale-95 transition">
                     <Trash2 className="h-4 w-4" /> Delete
                   </button>
                 </div>
@@ -227,16 +227,16 @@ function VehicleForm({ initial, onClose, onSaved }) {
     e.preventDefault()
     const errs = {}
     if (form.name.trim().length < 2) errs.name = 'Enter the vehicle name'
-    if (form.pricePerKm === '' || Number(form.pricePerKm) < 0) errs.pricePerKm = 'Enter price per km'
+    if (form.pricePerDay === '' || Number(form.pricePerDay) < 0) errs.pricePerDay = 'Enter price per day'
     if (form.imageUrl && !/^https?:\/\//.test(form.imageUrl)) errs.imageUrl = 'Paste a full image link starting with https://'
     setErrors(errs)
     if (Object.keys(errs).length) return
     setBusy(true)
     const payload = {
       ...form,
-      seats: Number(form.seats), luggage: Number(form.luggage), pricePerKm: Number(form.pricePerKm),
-      minKm: Number(form.minKm), driverAllowance: Number(form.driverAllowance),
-      extraHourRate: Number(form.extraHourRate), sortOrder: Number(form.sortOrder || 0),
+      seats: Number(form.seats), luggage: Number(form.luggage), pricePerDay: Number(form.pricePerDay),
+      kmPerDay: Number(form.kmPerDay), deposit: Number(form.deposit),
+      extraKmRate: Number(form.extraKmRate), sortOrder: Number(form.sortOrder || 0),
       availableFrom: form.availableFrom ? new Date(form.availableFrom).toISOString() : '',
     }
     try {
@@ -263,17 +263,17 @@ function VehicleForm({ initial, onClose, onSaved }) {
           <F label="Transmission">
             <select aria-label="Transmission" className={inputCls} value={form.transmission} onChange={set('transmission')}>
               <option>Manual</option><option>Automatic</option></select></F>
-          <F label="Price per km (₹) *" error={errors.pricePerKm}>
-            <input aria-label="Price per km" type="number" min="0" step="0.5" className={inputCls} value={form.pricePerKm} onChange={num('pricePerKm')} placeholder="16" /></F>
-          <F label="Minimum km / day"><input aria-label="Minimum km per day" type="number" min="0" className={inputCls} value={form.minKm} onChange={num('minKm')} /></F>
-          <F label="Driver allowance / day (₹)"><input aria-label="Driver allowance" type="number" min="0" className={inputCls} value={form.driverAllowance} onChange={num('driverAllowance')} /></F>
-          <F label="Extra hour rate (₹)"><input aria-label="Extra hour rate" type="number" min="0" className={inputCls} value={form.extraHourRate} onChange={num('extraHourRate')} /></F>
+          <F label="Price per day (₹) *" error={errors.pricePerDay}>
+            <input aria-label="Price per day" type="number" min="0" step="50" className={inputCls} value={form.pricePerDay} onChange={num('pricePerDay')} placeholder="1500" /></F>
+          <F label="Km included / day"><input aria-label="Km included per day" type="number" min="0" className={inputCls} value={form.kmPerDay} onChange={num('kmPerDay')} /></F>
+          <F label="Refundable deposit (₹)"><input aria-label="Refundable deposit" type="number" min="0" className={inputCls} value={form.deposit} onChange={num('deposit')} /></F>
+          <F label="Extra km rate (₹/km)"><input aria-label="Extra km rate" type="number" min="0" className={inputCls} value={form.extraKmRate} onChange={num('extraKmRate')} /></F>
           <div className="sm:col-span-2">
             <F label="Photo link (optional)" error={errors.imageUrl}>
               <input aria-label="Photo link" className={inputCls} value={form.imageUrl} onChange={set('imageUrl')} placeholder="Paste an image link (https://…)" inputMode="url" />
             </F>
             {form.imageUrl && /^https?:\/\//.test(form.imageUrl) && (
-              <img src={form.imageUrl} alt="Vehicle preview" className="mt-2 h-36 w-full rounded-2xl object-cover ring-1 ring-black/10" />
+              <img src={form.imageUrl} alt="Vehicle preview" className="mt-2 h-36 w-full rounded-[4px] object-cover ring-1 ring-black/10" />
             )}
             <p className="mt-1.5 text-sm text-neutral-500">No photo? Leave blank — a clean placeholder shows instead.</p>
           </div>
@@ -291,10 +291,10 @@ function VehicleForm({ initial, onClose, onSaved }) {
             <F label="Status note">
               <input aria-label="Status note" className={inputCls} value={form.statusNote} onChange={set('statusNote')} placeholder="e.g. Booked for a wedding trip" maxLength={200} /></F>
           </div>
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-neutral-50 px-3 font-bold ring-1 ring-neutral-200">
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[4px] bg-neutral-50 px-3 font-bold ring-1 ring-neutral-200">
             <input type="checkbox" className="h-5 w-5 accent-[#f5b301]" checked={form.ac} onChange={set('ac')} /> AC vehicle
           </label>
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-neutral-50 px-3 font-bold ring-1 ring-neutral-200">
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[4px] bg-neutral-50 px-3 font-bold ring-1 ring-neutral-200">
             <input type="checkbox" className="h-5 w-5 accent-[#f5b301]" checked={form.active} onChange={set('active')} />
             <span className="inline-flex items-center gap-1.5">
               <CrossfadeIcon show={form.active} a={<EyeOff className="h-5 w-5" />} b={<Eye className="h-5 w-5" />} />

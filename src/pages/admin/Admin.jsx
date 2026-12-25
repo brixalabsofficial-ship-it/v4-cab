@@ -36,16 +36,16 @@ export function AdminLayout() {
       <nav className="flex-1 space-y-1 px-3" aria-label="Admin">
         {NAV.map(([to, label, Icon, end]) => (
           <NavLink key={to} to={to} end={end} onClick={() => setDrawer(false)}
-            className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-xl px-3.5 font-bold transition ${isActive ? 'bg-[#f5b301] text-neutral-900' : 'text-neutral-300 hover:bg-white/10'}`}>
+            className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-[4px] px-3.5 font-bold transition ${isActive ? 'bg-[#f5b301] text-neutral-900' : 'text-neutral-300 hover:bg-white/10'}`}>
             <Icon className="h-5 w-5" /> {label}
           </NavLink>
         ))}
-        <Link to="/" className="flex min-h-12 items-center gap-3 rounded-xl px-3.5 font-bold text-neutral-300 hover:bg-white/10">
+        <Link to="/" className="flex min-h-12 items-center gap-3 rounded-[4px] px-3.5 font-bold text-neutral-300 hover:bg-white/10">
           <ExternalLink className="h-5 w-5" /> View site
         </Link>
       </nav>
       <div className="p-3">
-        <button onClick={logout} className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3.5 font-bold text-rose-300 hover:bg-white/10">
+        <button onClick={logout} className="flex min-h-12 w-full items-center gap-3 rounded-[4px] px-3.5 font-bold text-rose-300 hover:bg-white/10">
           <LogOut className="h-5 w-5" /> Logout
         </button>
       </div>
@@ -105,7 +105,7 @@ export function AdminLogin() {
           <h1 className="mt-4 text-2xl font-black text-white">Admin login</h1>
           <p className="mt-1 text-neutral-400">Manage vehicles, availability and inquiries.</p>
         </div>
-        <form onSubmit={submit} className="mt-6 rounded-3xl bg-white p-6 shadow-2xl" noValidate>
+        <form onSubmit={submit} className="mt-6 rounded-[4px] bg-white p-6 shadow-2xl" noValidate>
           <label className={labelCls} htmlFor="login-id">Username or email</label>
           <div className="relative">
             <User className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-400" />
@@ -143,7 +143,7 @@ export function Dashboard() {
   // Fetch-on-mount: syncing with the API (external system) is the intended use of an effect here.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load() }, [load])
-  if (error) return <p className="rounded-2xl bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
+  if (error) return <p className="rounded-[4px] bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
   if (!data) return (
     <div aria-label="Loading dashboard">
       <div className="skeleton h-9 w-48" />
@@ -154,7 +154,7 @@ export function Dashboard() {
   const kpis = [
     ['Total vehicles', data.totalVehicles, 'bg-neutral-900 text-white'],
     ['Available now', data.availableNow, 'bg-emerald-600 text-white'],
-    ['On trip / booked', data.onTripOrBooked, 'bg-sky-600 text-white'],
+    ['Rented out / booked', data.onTripOrBooked, 'bg-sky-600 text-white'],
     ['New inquiries', data.newInquiries, 'bg-[#f5b301] text-neutral-900'],
   ]
   return (
@@ -164,14 +164,14 @@ export function Dashboard() {
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map(([label, value, cls], i) => (
           <motion.div key={label} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ ...softSpring, delay: i * 0.07 }}
-            className={`rounded-3xl p-5 shadow-sm ${cls}`}>
+            className={`rounded-[4px] p-5 ${cls}`}>
             <p className="text-4xl font-black">{value}</p>
             <p className="mt-1 font-bold opacity-85">{label}</p>
           </motion.div>
         ))}
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-5">
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-black/5 lg:col-span-2">
+        <section className="rounded-[4px] bg-white p-5 border border-neutral-200 lg:col-span-2">
           <h2 className="text-lg font-black">Availability overview</h2>
           <ul className="mt-4 space-y-3">
             {['available', 'on_trip', 'booked', 'maintenance'].map((s) => (
@@ -185,13 +185,13 @@ export function Dashboard() {
             Manage vehicles
           </Link>
         </section>
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-black/5 lg:col-span-3">
+        <section className="rounded-[4px] bg-white p-5 border border-neutral-200 lg:col-span-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-black">Recent inquiries</h2>
             <Link to="/admin/inquiries" className="font-bold text-neutral-500 hover:text-neutral-900">View all →</Link>
           </div>
           {data.recentInquiries.length === 0 ? (
-            <p className="mt-4 rounded-2xl bg-[#faf7f0] p-4 text-neutral-500">No inquiries yet. New website inquiries will appear here instantly.</p>
+            <p className="mt-4 rounded-[4px] bg-[#faf7f0] p-4 text-neutral-500">No inquiries yet. New website inquiries will appear here instantly.</p>
           ) : (
             <ul className="mt-3 divide-y divide-neutral-100">
               {data.recentInquiries.map((inq) => (

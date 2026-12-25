@@ -87,11 +87,30 @@ export async function initDb(): Promise<void> {
       `INSERT INTO settings (id, business_name, phone, whatsapp, email, address, service_area, tagline, hero_title, hero_subtitle)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [1, 'V4 Cab', '+91 90000 00000', '919000000000', 'hello@v4cab.example',
-       'V4 Cab, Main Road (update in Admin → Settings)', 'Calicut & nearby areas (update in Admin)',
-       'Your ride, one call away', 'Book a cab in one call',
-       'See available vehicles and clear per-km prices. Call or WhatsApp — no sign-up, no waiting.'],
+       'Calicut, Kerala (update in Admin → Settings)', 'Calicut International Airport & Calicut city',
+       'Self-drive rental cars, delivered to you', 'Your rental car, delivered to you.',
+       'Landing at Calicut Airport? We bring the car to you, hand over the key, and you drive. Per-day prices, no sign-up.'],
     )
   }
+
+  // Rental rework (2026-12-25): existing demo rows priced per-km become per-day rentals.
+  const rentalSeed: [string, number, number, number, number][] = [
+    ['Maruti Swift', 1500, 200, 5000, 10], ['Maruti Swift Dzire', 1800, 200, 5000, 10],
+    ['Hyundai Aura', 1600, 200, 5000, 10], ['Maruti Ertiga', 2500, 250, 8000, 12],
+    ['Toyota Innova Crysta', 4500, 250, 15000, 18],
+  ]
+  for (const [name, price, km, deposit, extra] of rentalSeed) {
+    await run('UPDATE vehicles SET price_per_km=?, min_km=?, driver_allowance=?, extra_hour_rate=? WHERE name=? AND price_per_km < 100',
+      [price, km, deposit, extra, name])
+  }
+  await run(`UPDATE vehicles SET name='Mahindra Thar', type='SUV', seats=4, luggage=2,
+    price_per_km=3000, min_km=250, driver_allowance=10000, extra_hour_rate=15,
+    features='AC, 4x4, Weekend drives' WHERE name LIKE 'Tempo Traveller%' AND price_per_km < 100`)
+  await run(`UPDATE settings SET tagline='Self-drive rental cars, delivered to you',
+    hero_title='Your rental car, delivered to you.',
+    hero_subtitle='Landing at Calicut Airport? We bring the car to you, hand over the key, and you drive. Per-day prices, no sign-up.',
+    service_area='Calicut International Airport & Calicut city'
+    WHERE id=1 AND hero_title='Book a cab in one call'`)
   if (process.env.SEED_DEMO_DATA !== 'false') await seedDemo()
 }
 
@@ -104,12 +123,12 @@ async function seedDemo(): Promise<void> {
   const t = now()
   const inHours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString()
   const vehicles: unknown[][] = [
-    ['Maruti Swift', 'Hatchback', 4, 'Petrol', 'Manual', 1, 2, IMG('photo-1549317661-bd32c8ce0db2'), 14, 80, 300, 150, 'AC, Music system, Fastag', 'available', '', '', 1, 1],
-    ['Maruti Swift Dzire', 'Sedan', 4, 'Diesel', 'Manual', 1, 3, IMG('photo-1552519507-da3b142c6e3d'), 16, 100, 350, 150, 'AC, Extra legroom, Fastag', 'available', '', '', 1, 2],
-    ['Hyundai Aura', 'Sedan', 4, 'CNG', 'Manual', 1, 3, IMG('photo-1494976388531-d1058494cdd8'), 15, 100, 350, 150, 'AC, Budget friendly', 'on_trip', inHours(5), 'Back by evening', 1, 3],
-    ['Maruti Ertiga', 'MUV', 6, 'Petrol', 'Manual', 1, 4, IMG('photo-1568605117036-5fe5e7bab0b7'), 18, 120, 400, 200, 'AC, 6 seats, Family trips', 'available', '', '', 1, 4],
-    ['Toyota Innova Crysta', 'SUV', 7, 'Diesel', 'Automatic', 1, 5, IMG('photo-1533473359331-0135ef1b58bf'), 24, 150, 500, 300, 'AC, Captain seats, Premium', 'booked', inHours(26), 'Booked for a wedding trip', 1, 5],
-    ['Tempo Traveller 12-Seater', 'Tempo Traveller', 12, 'Diesel', 'Manual', 1, 10, IMG('photo-1464219789935-c2d9d9aba644'), 26, 150, 600, 300, 'AC, Pushback seats, Group tours', 'available', '', '', 1, 6],
+    ['Maruti Swift', 'Hatchback', 5, 'Petrol', 'Manual', 1, 2, IMG('photo-1549317661-bd32c8ce0db2'), 1500, 200, 5000, 10, 'AC, Music system, Fastag', 'available', '', '', 1, 1],
+    ['Maruti Swift Dzire', 'Sedan', 5, 'Diesel', 'Manual', 1, 3, IMG('photo-1552519507-da3b142c6e3d'), 1800, 200, 5000, 10, 'AC, Extra legroom, Fastag', 'available', '', '', 1, 2],
+    ['Hyundai Aura', 'Sedan', 5, 'CNG', 'Manual', 1, 3, IMG('photo-1494976388531-d1058494cdd8'), 1600, 200, 5000, 10, 'AC, Budget friendly', 'on_trip', inHours(30), 'Rented till tomorrow', 1, 3],
+    ['Maruti Ertiga', 'MUV', 7, 'Petrol', 'Manual', 1, 4, IMG('photo-1568605117036-5fe5e7bab0b7'), 2500, 250, 8000, 12, 'AC, 7 seats, Family trips', 'available', '', '', 1, 4],
+    ['Toyota Innova Crysta', 'SUV', 7, 'Diesel', 'Automatic', 1, 5, IMG('photo-1533473359331-0135ef1b58bf'), 4500, 250, 15000, 18, 'AC, Captain seats, Premium', 'booked', inHours(50), 'Booked for two days', 1, 5],
+    ['Mahindra Thar', 'SUV', 4, 'Diesel', 'Manual', 1, 2, IMG('photo-1464219789935-c2d9d9aba644'), 3000, 250, 10000, 15, 'AC, 4x4, Weekend drives', 'available', '', '', 1, 6],
   ]
   for (const v of vehicles) {
     await run(

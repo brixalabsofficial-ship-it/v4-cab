@@ -17,7 +17,7 @@ export function Logo({ dark = false, size = 'md' }) {
           V4 <span className="text-[#f5b301]">CAB</span>
         </span>
         <span className={`mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] ${dark ? 'text-neutral-400' : 'text-neutral-500'}`}>
-          Ride • Relax • Reach
+          Self-drive rentals
         </span>
       </span>
     </span>
@@ -45,7 +45,7 @@ export function CrossfadeIcon({ show, a, b }) {
 export function StatusBadge({ status, pulse = false }) {
   const s = STATUS[status] || STATUS.available
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${s.badge} ${pulse ? 'pulse-once' : ''}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${s.badge} ${pulse ? 'pulse-once' : ''}`}>
       <span className={`h-2 w-2 rounded-full ${s.dot} ${status === 'available' ? 'animate-pulse' : ''}`} />
       {s.label}
     </span>
@@ -58,7 +58,7 @@ export function Spinner({ label }) {
 
 export function VehicleSkeleton() {
   return (
-    <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5" aria-hidden="true">
+    <div className="overflow-hidden border border-neutral-200 bg-white" aria-hidden="true">
       <div className="skeleton h-44 rounded-none" />
       <div className="space-y-3 p-4">
         <div className="skeleton h-5 w-2/3" /><div className="skeleton h-4 w-1/2" />
@@ -70,19 +70,18 @@ export function VehicleSkeleton() {
 
 export function ErrorRetry({ message, onRetry }) {
   return (
-    <div className="rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5" role="alert">
-      <p className="text-4xl" aria-hidden="true">🚕</p>
+    <div className="border border-neutral-200 bg-white p-8 text-center" role="alert">
       <p className="mt-3 font-bold text-neutral-900">Couldn’t load right now</p>
       <p className="mt-1 text-sm text-neutral-500">{message}</p>
-      <button onClick={onRetry} className="mt-5 min-h-12 rounded-full bg-neutral-900 px-6 font-bold text-white active:scale-95 transition">
+      <button onClick={onRetry} className="mt-5 min-h-12 rounded-[4px] bg-neutral-950 px-6 font-semibold text-white active:scale-95 transition">
         Try again
       </button>
     </div>
   )
 }
 
-export const inputCls = 'w-full min-h-12 rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#f5b301] focus:outline-none focus:ring-2 focus:ring-[#f5b301]/40'
-export const labelCls = 'mb-1.5 block text-sm font-bold text-neutral-800'
+export const inputCls = 'w-full min-h-12 rounded-[4px] border border-neutral-300 bg-white px-3.5 py-2.5 text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-950 focus:outline-none'
+export const labelCls = 'mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-500'
 export function FieldError({ children }) {
   return children ? <p className="mt-1.5 text-sm font-medium text-rose-600" role="alert">{children}</p> : null
 }

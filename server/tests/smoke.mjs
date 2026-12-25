@@ -40,7 +40,7 @@ r = await req('/api/admin/dashboard'); check('dashboard KPIs', r.status === 200 
 // Vehicle CRUD + availability toggle
 r = await post('/api/admin/vehicles', {
   name: 'Smoke Test Car', type: 'Sedan', seats: 4, fuel: 'Petrol', transmission: 'Manual', ac: true,
-  luggage: 2, imageUrl: '', pricePerKm: 15, minKm: 80, driverAllowance: 300, extraHourRate: 100,
+  luggage: 2, imageUrl: '', pricePerDay: 15, kmPerDay: 80, deposit: 300, extraKmRate: 100,
   features: 'AC', status: 'available', availableFrom: '', statusNote: '', active: true, sortOrder: 99,
 })
 check('vehicle create', r.status === 201 && r.data.vehicle?.name === 'Smoke Test Car')
@@ -50,7 +50,7 @@ check('availability toggle to on_trip', r.status === 200 && r.data.vehicle.statu
 r = await req('/api/vehicles'); check('public sees toggled status', r.data.vehicles.some((v) => v.id === vid && v.status === 'on_trip'))
 r = await req(`/api/admin/vehicles/${vid}`, { method: 'PUT', body: JSON.stringify({
   name: 'Smoke Test Car 2', type: 'SUV', seats: 6, fuel: 'Diesel', transmission: 'Automatic', ac: true,
-  luggage: 3, imageUrl: '', pricePerKm: 20, minKm: 100, driverAllowance: 400, extraHourRate: 200,
+  luggage: 3, imageUrl: '', pricePerDay: 20, kmPerDay: 100, deposit: 400, extraKmRate: 200,
   features: 'AC', status: 'available', availableFrom: '', statusNote: '', active: false, sortOrder: 99 }) })
 check('vehicle update + hide', r.status === 200 && r.data.vehicle.active === false)
 r = await req('/api/vehicles'); check('hidden vehicle not public', !r.data.vehicles.some((v) => v.id === vid))

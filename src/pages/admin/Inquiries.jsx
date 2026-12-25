@@ -65,11 +65,11 @@ export default function AdminInquiries() {
       </div>
 
       {error ? (
-        <p className="mt-5 rounded-2xl bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
+        <p className="mt-5 rounded-[4px] bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
       ) : inquiries === null ? (
         <div className="mt-5 grid gap-3" aria-label="Loading inquiries">{[1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div>
       ) : inquiries.length === 0 ? (
-        <div className="mt-5 rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5">
+        <div className="mt-5 rounded-[4px] bg-white p-8 text-center border border-neutral-200">
           <Inbox className="mx-auto h-12 w-12 text-neutral-300" />
           <p className="mt-3 text-lg font-black">No {tab === 'all' ? '' : tab} inquiries</p>
           <p className="text-neutral-500">When a customer inquires on the website, it appears here instantly.</p>
@@ -81,7 +81,7 @@ export default function AdminInquiries() {
               const open = openId === inq.id
               return (
                 <motion.li key={inq.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
-                  transition={softSpring} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5">
+                  transition={softSpring} className="rounded-[4px] bg-white p-4 border border-neutral-200">
                   <div className="flex items-start gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-lg font-black">{inq.name}</p>
@@ -93,16 +93,16 @@ export default function AdminInquiries() {
                   </div>
                   <p className="mt-2 flex items-center gap-1.5 font-semibold text-neutral-700">
                     <MapPin className="h-4 w-4 flex-none text-neutral-400" />
-                    <span className="truncate">{inq.pickup || 'Pickup not given'} → {inq.drop || 'Drop not given'}</span>
+                    <span className="truncate">{inq.pickup || 'Delivery place not given'} → {inq.drop || 'Return not given'}</span>
                   </p>
                   <AnimatePresence initial={false}>
                     {open && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
                         transition={softSpring} className="overflow-hidden">
-                        <dl className="mt-3 space-y-1.5 rounded-2xl bg-[#faf7f0] p-3.5 text-sm font-medium text-neutral-700">
+                        <dl className="mt-3 space-y-1.5 rounded-[4px] bg-[#faf7f0] p-3.5 text-sm font-medium text-neutral-700">
                           <div className="flex gap-2"><Phone className="h-4 w-4" /> {inq.phone}</div>
                           {inq.travelAt && <div className="flex gap-2"><Clock className="h-4 w-4" /> Travel: {fmtDateTime(inq.travelAt)}</div>}
-                          <div className="flex gap-2"><Users className="h-4 w-4" /> {inq.passengers} passenger{inq.passengers === 1 ? '' : 's'}</div>
+                          <div className="flex gap-2"><Users className="h-4 w-4" /> {inq.passengers} day{inq.passengers === 1 ? '' : 's'} rental</div>
                           {inq.note && <div>Note: {inq.note}</div>}
                         </dl>
                       </motion.div>
@@ -112,7 +112,7 @@ export default function AdminInquiries() {
                     <a href={telHref(inq.phone)} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-neutral-900 font-black text-white active:scale-95 transition">
                       <Phone className="h-5 w-5 text-[#f5b301]" /> Call
                     </a>
-                    <a href={waHref(inq.phone, `Hi ${inq.name}, this is V4 Cab regarding your ${inq.vehicleName || 'cab'} inquiry.`)}
+                    <a href={waHref(inq.phone, `Hi ${inq.name}, this is V4 Cab regarding your ${inq.vehicleName || 'rental car'} booking.`)}
                       target="_blank" rel="noreferrer"
                       className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 font-black text-white active:scale-95 transition">
                       <MessageCircle className="h-5 w-5" /> WhatsApp
@@ -125,12 +125,12 @@ export default function AdminInquiries() {
                   <div className="mt-2 flex gap-2">
                     {['new', 'contacted', 'closed'].filter((s) => s !== inq.status).map((s) => (
                       <button key={s} onClick={() => setStatus(inq, s)}
-                        className="min-h-11 flex-1 rounded-xl bg-neutral-100 font-black capitalize active:scale-95 transition">
+                        className="min-h-11 flex-1 rounded-[4px] bg-neutral-100 font-black capitalize active:scale-95 transition">
                         Mark {s}
                       </button>
                     ))}
                     <button onClick={() => remove(inq)} aria-label={`Delete inquiry from ${inq.name}`}
-                      className="inline-flex min-h-11 items-center justify-center rounded-xl bg-rose-50 px-3.5 font-black text-rose-700 active:scale-95 transition">
+                      className="inline-flex min-h-11 items-center justify-center rounded-[4px] bg-rose-50 px-3.5 font-black text-rose-700 active:scale-95 transition">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>

@@ -22,10 +22,10 @@ export const api = {
 }
 
 export const STATUS = {
-  available: { label: 'Available now', dot: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-  on_trip: { label: 'On trip', dot: 'bg-sky-500', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
-  booked: { label: 'Booked', dot: 'bg-violet-500', badge: 'bg-violet-100 text-violet-800 border-violet-200' },
-  maintenance: { label: 'Maintenance', dot: 'bg-rose-500', badge: 'bg-rose-100 text-rose-800 border-rose-200' },
+  available: { label: 'Available', dot: 'bg-emerald-500', badge: 'bg-white text-neutral-900 border-neutral-300' },
+  on_trip: { label: 'Rented out', dot: 'bg-neutral-400', badge: 'bg-white text-neutral-500 border-neutral-300' },
+  booked: { label: 'Booked', dot: 'bg-[#f5b301]', badge: 'bg-white text-neutral-900 border-neutral-300' },
+  maintenance: { label: 'Maintenance', dot: 'bg-rose-500', badge: 'bg-white text-neutral-500 border-neutral-300' },
 }
 export const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`
 export const telHref = (phone) => `tel:${String(phone || '').replace(/[^\d+]/g, '')}`
