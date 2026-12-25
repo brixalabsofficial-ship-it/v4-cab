@@ -102,7 +102,7 @@ export default function Home() {
           <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.1 } } }}>
             {[
               <p key="eyebrow" className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
-                <span className="h-2 w-2 bg-[#f5b301]" /> Self-drive rentals — Calicut
+                <span className="h-2 w-2 bg-[#c6a15b]" /> Self-drive rentals — Calicut
               </p>,
               <h1 key="h" className="mt-4 max-w-3xl text-[42px] font-extrabold uppercase leading-[0.98] tracking-tight sm:text-6xl md:text-7xl">
                 {settings.heroTitle}

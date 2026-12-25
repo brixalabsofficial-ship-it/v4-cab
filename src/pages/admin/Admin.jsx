@@ -36,7 +36,7 @@ export function AdminLayout() {
       <nav className="flex-1 space-y-1 px-3" aria-label="Admin">
         {NAV.map(([to, label, Icon, end]) => (
           <NavLink key={to} to={to} end={end} onClick={() => setDrawer(false)}
-            className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-[4px] px-3.5 font-bold transition ${isActive ? 'bg-[#f5b301] text-neutral-900' : 'text-neutral-300 hover:bg-white/10'}`}>
+            className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-[4px] px-3.5 font-bold transition ${isActive ? 'bg-[#c6a15b] text-neutral-900' : 'text-neutral-300 hover:bg-white/10'}`}>
             <Icon className="h-5 w-5" /> {label}
           </NavLink>
         ))}
@@ -124,7 +124,7 @@ export function AdminLogin() {
           </div>
           <FieldError>{error}</FieldError>
           <motion.button whileTap={{ scale: 0.97 }} disabled={busy} type="submit"
-            className="mt-5 flex min-h-14 w-full items-center justify-center rounded-full bg-[#f5b301] text-lg font-black text-neutral-900 shadow-lg shadow-[#f5b301]/25 disabled:opacity-70">
+            className="mt-5 flex min-h-14 w-full items-center justify-center rounded-full bg-[#c6a15b] text-lg font-black text-neutral-900 shadow-lg shadow-[#c6a15b]/25 disabled:opacity-70">
             {busy ? <Spinner label="Logging in…" /> : 'Log in'}
           </motion.button>
           <Link to="/" className="mt-4 block text-center font-bold text-neutral-500 hover:text-neutral-900">← Back to website</Link>
@@ -155,7 +155,7 @@ export function Dashboard() {
     ['Total vehicles', data.totalVehicles, 'bg-neutral-900 text-white'],
     ['Available now', data.availableNow, 'bg-emerald-600 text-white'],
     ['Rented out / booked', data.onTripOrBooked, 'bg-sky-600 text-white'],
-    ['New inquiries', data.newInquiries, 'bg-[#f5b301] text-neutral-900'],
+    ['New inquiries', data.newInquiries, 'bg-[#c6a15b] text-neutral-900'],
   ]
   return (
     <div>
@@ -200,10 +200,10 @@ export function Dashboard() {
                     <p className="truncate font-black">{inq.name} <span className="font-semibold text-neutral-400">• {inq.vehicleName || 'Any vehicle'}</span></p>
                     <p className="truncate text-sm text-neutral-500">{inq.pickup || '—'} → {inq.drop || '—'} • {fmtDateTime(inq.createdAt)}</p>
                   </div>
-                  <span className={`flex-none rounded-full px-2.5 py-1 text-xs font-black ${inq.status === 'new' ? 'bg-[#f5b301] text-neutral-900' : 'bg-neutral-100 text-neutral-600'}`}>
+                  <span className={`flex-none rounded-full px-2.5 py-1 text-xs font-black ${inq.status === 'new' ? 'bg-[#c6a15b] text-neutral-900' : 'bg-neutral-100 text-neutral-600'}`}>
                     {inq.status}
                   </span>
-                  <a href={telHref(inq.phone)} aria-label={`Call ${inq.name}`} className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full bg-neutral-900 text-[#f5b301] active:scale-90 transition"><Phone className="h-5 w-5" /></a>
+                  <a href={telHref(inq.phone)} aria-label={`Call ${inq.name}`} className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full bg-neutral-900 text-[#c6a15b] active:scale-90 transition"><Phone className="h-5 w-5" /></a>
                   <a href={waHref(inq.phone)} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${inq.name}`} className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full bg-emerald-600 text-white active:scale-90 transition"><MessageCircle className="h-5 w-5" /></a>
                 </li>
               ))}

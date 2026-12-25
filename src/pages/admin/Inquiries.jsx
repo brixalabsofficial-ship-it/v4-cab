@@ -7,7 +7,7 @@ import { api, fmtDateTime, telHref, waHref } from '../../api.js'
 import { CrossfadeIcon, softSpring } from '../../components/ui.jsx'
 
 const TABS = [['all', 'All'], ['new', 'New'], ['contacted', 'Contacted'], ['closed', 'Closed']]
-const BADGE = { new: 'bg-[#f5b301] text-neutral-900', contacted: 'bg-sky-100 text-sky-800', closed: 'bg-neutral-200 text-neutral-600' }
+const BADGE = { new: 'bg-[#c6a15b] text-neutral-900', contacted: 'bg-sky-100 text-sky-800', closed: 'bg-neutral-200 text-neutral-600' }
 
 export default function AdminInquiries() {
   const [tab, setTab] = useState('all')
@@ -58,7 +58,7 @@ export default function AdminInquiries() {
             className={`inline-flex min-h-11 flex-none items-center gap-2 rounded-full px-4 font-bold transition active:scale-95 ${tab === k ? 'bg-neutral-900 text-white' : 'bg-white ring-1 ring-neutral-200'}`}>
             {label}
             {k !== 'all' && counts[k] > 0 && (
-              <span className={`rounded-full px-2 py-0.5 text-xs font-black ${tab === k ? 'bg-[#f5b301] text-neutral-900' : 'bg-neutral-100'}`}>{counts[k]}</span>
+              <span className={`rounded-full px-2 py-0.5 text-xs font-black ${tab === k ? 'bg-[#c6a15b] text-neutral-900' : 'bg-neutral-100'}`}>{counts[k]}</span>
             )}
           </button>
         ))}
@@ -110,7 +110,7 @@ export default function AdminInquiries() {
                   </AnimatePresence>
                   <div className="mt-3 flex gap-2">
                     <a href={telHref(inq.phone)} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-neutral-900 font-black text-white active:scale-95 transition">
-                      <Phone className="h-5 w-5 text-[#f5b301]" /> Call
+                      <Phone className="h-5 w-5 text-[#c6a15b]" /> Call
                     </a>
                     <a href={waHref(inq.phone, `Hi ${inq.name}, this is V4 Cab regarding your ${inq.vehicleName || 'rental car'} booking.`)}
                       target="_blank" rel="noreferrer"

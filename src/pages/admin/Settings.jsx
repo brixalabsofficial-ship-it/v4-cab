@@ -56,7 +56,7 @@ export default function AdminSettings() {
           </div>
         </div>
         <motion.button whileTap={{ scale: 0.98 }} disabled={busy} type="submit"
-          className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#f5b301] text-lg font-black text-neutral-900 shadow-lg shadow-[#f5b301]/25 disabled:opacity-70 sm:w-auto sm:px-10">
+          className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#c6a15b] text-lg font-black text-neutral-900 shadow-lg shadow-[#c6a15b]/25 disabled:opacity-70 sm:w-auto sm:px-10">
           {busy ? <Spinner label="Saving…" /> : <><Save className="h-5 w-5" /> Save settings</>}
         </motion.button>
       </form>

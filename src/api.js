@@ -24,7 +24,7 @@ export const api = {
 export const STATUS = {
   available: { label: 'Available', dot: 'bg-emerald-500', badge: 'bg-white text-neutral-900 border-neutral-300' },
   on_trip: { label: 'Rented out', dot: 'bg-neutral-400', badge: 'bg-white text-neutral-500 border-neutral-300' },
-  booked: { label: 'Booked', dot: 'bg-[#f5b301]', badge: 'bg-white text-neutral-900 border-neutral-300' },
+  booked: { label: 'Booked', dot: 'bg-[#c6a15b]', badge: 'bg-white text-neutral-900 border-neutral-300' },
   maintenance: { label: 'Maintenance', dot: 'bg-rose-500', badge: 'bg-white text-neutral-500 border-neutral-300' },
 }
 export const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`

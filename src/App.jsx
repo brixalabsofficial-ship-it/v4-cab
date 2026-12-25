@@ -25,7 +25,7 @@ function PageLoader() {
             <Logo dark size="lg" />
           </motion.div>
           <div className="mt-6 h-1.5 w-40 overflow-hidden rounded-full bg-white/15">
-            <motion.div className="h-full rounded-full bg-[#f5b301]"
+            <motion.div className="h-full rounded-full bg-[#c6a15b]"
               initial={{ x: '-100%' }} animate={{ x: '0%' }} transition={{ duration: 0.55, ease: 'easeOut' }} />
           </div>
         </motion.div>
@@ -41,7 +41,7 @@ export default function App() {
       <Toaster position="top-center" toastOptions={{
         duration: 3200,
         style: { borderRadius: '999px', fontWeight: 700, background: '#111', color: '#fff', padding: '12px 18px' },
-        success: { iconTheme: { primary: '#f5b301', secondary: '#111' } },
+        success: { iconTheme: { primary: '#c6a15b', secondary: '#111' } },
       }} />
       <Suspense fallback={<div className="flex min-h-dvh items-center justify-center bg-neutral-950"><Logo dark size="lg" /></div>}>
       <Routes>

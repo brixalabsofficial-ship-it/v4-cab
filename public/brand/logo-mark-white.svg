@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 140 92" role="img" aria-label="V4 Cab">
-  <polyline points="10,8 30,56 50,8" fill="none" stroke="#F5B301" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
-  <polyline points="84,56 84,8 62,40 104,40" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-label="V4 Cab"><path d="M8,58 C75,0 165,2 232,44" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><path d="M24,46 C85,-8 160,-6 220,32" fill="none" stroke="#c6a15b" stroke-width="3.5" stroke-linecap="round"/><path d="M84,40 C112,14 148,14 188,36" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><text x="120" y="162" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="118" font-weight="800" fill="#ffffff">V4</text></svg>
