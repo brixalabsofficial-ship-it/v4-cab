@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 400 92" role="img" aria-label="V4 Cab">
+  
+  <polyline points="10,8 30,56 50,8" fill="none" stroke="#F5B301" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="84,56 84,8 62,40 104,40" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="128" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">V4</text><text x="214" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="0.5" fill="#F5B301">CAB</text>
+</svg>

@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-coal: #1a1a1a;
+  --color-smoke: #262626;
+  --color-amber-brand: #f5b301;
+  --color-amber-deep: #d99a00;
+  --color-cream: #faf7f0;
+  --font-sans: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: #1c1c1c; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+::selection { background: #f5b301; color: #111; }
+
+/* Principle 1: pulse to confirm */
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(245,179,1,.55); } 100% { box-shadow: 0 0 0 16px rgba(245,179,1,0); } }
+.pulse-once { animation: pulse-ring .55s ease-out 2; }
+@keyframes success-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.success-pop { animation: success-pop .45s cubic-bezier(.34,1.56,.64,1); }
+
+/* Skeleton shimmer (Doherty threshold) */
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, #e9e4d8 25%, #f6f1e6 50%, #e9e4d8 75%); background-size: 800px 100%; animation: shimmer 1.3s infinite linear; border-radius: .75rem; }
+.skeleton-dark { background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%); background-size: 800px 100%; animation: shimmer 1.3s infinite linear; border-radius: .75rem; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 1.1rem; height: 1.1rem; border-radius: 9999px; border: 2.5px solid currentColor; border-top-color: transparent; animation: spin .6s linear infinite; display: inline-block; flex: none; }
+
+.glass { background: rgba(17,17,17,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.glass-light { background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.checker { background-image: repeating-conic-gradient(#f5b301 0% 25%, #111 0% 50%); background-size: 16px 16px; }
+
+input, select, textarea { font-size: 16px; } /* prevents iOS zoom on focus */
+:focus-visible { outline: 3px solid rgba(245,179,1,.7); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

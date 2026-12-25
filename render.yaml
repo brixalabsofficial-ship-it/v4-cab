@@ -1,0 +1,33 @@
+# V4 Cab API — Render free web service (Singapore), demo on Brixalabs account.
+# Frontend is separate on Cloudflare Pages (v4-cab) -> https://v4cab.brixalabs.in
+services:
+  - type: web
+    name: v4-cab-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: CLIENT_ORIGIN
+        value: https://v4cab.brixalabs.in
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
