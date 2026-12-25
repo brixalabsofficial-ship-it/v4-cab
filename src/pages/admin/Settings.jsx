@@ -26,25 +26,25 @@ export default function AdminSettings() {
     } catch (err) { toast.error(err.message) } finally { setBusy(false) }
   }
 
-  if (error) return <p className="rounded-[4px] bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
+  if (error) return <p className=" bg-rose-50 p-4 font-medium text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
   if (!form) return <div aria-label="Loading settings"><div className="skeleton h-9 w-40" /><div className="skeleton mt-5 h-96" /></div>
 
   return (
     <div className="max-w-3xl">
-      <h1 className="text-2xl font-black tracking-tight md:text-3xl">Settings</h1>
+      <h1 className="text-[22px] font-medium tracking-tight">Settings</h1>
       <p className="mt-1 text-neutral-500">Business details shown on the website. Changes go live instantly after saving.</p>
-      <form onSubmit={submit} className="mt-5 rounded-[4px] bg-white p-5 border border-neutral-200">
+      <form onSubmit={submit} className="mt-5 bg-white p-5 border border-neutral-200">
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Business name" k="businessName" value={form.businessName} onChange={set('businessName')} placeholder="V4 Cab" />
           <F label="Tagline" k="tagline" value={form.tagline} onChange={set('tagline')} placeholder="Your ride, one call away" />
           <div>
             <F label="Phone number (for Call buttons)" k="phone" value={form.phone} onChange={set('phone')} placeholder="+91 98765 43210" inputMode="tel" />
-            {form.phone && <a href={telHref(form.phone)} className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 font-bold text-neutral-600"><Phone className="h-4 w-4" /> Test call link</a>}
+            {form.phone && <a href={telHref(form.phone)} className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 font-medium text-neutral-600"><Phone className="h-4 w-4" /> Test call link</a>}
           </div>
           <div>
             <F label="WhatsApp number" k="whatsapp" value={form.whatsapp} onChange={set('whatsapp')} placeholder="919876543210" inputMode="tel"
               hint="Country code + number, digits only. Example: 919876543210" />
-            {form.whatsapp && <a href={waHref(form.whatsapp)} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 font-bold text-emerald-700"><MessageCircle className="h-4 w-4" /> Test WhatsApp link</a>}
+            {form.whatsapp && <a href={waHref(form.whatsapp)} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 font-medium text-emerald-700"><MessageCircle className="h-4 w-4" /> Test WhatsApp link</a>}
           </div>
           <F label="Email" k="email" value={form.email} onChange={set('email')} placeholder="hello@v4cab.in" inputMode="email" />
           <F label="Service area" k="serviceArea" value={form.serviceArea} onChange={set('serviceArea')} placeholder="Calicut, Wayanad, airport drops…" />
@@ -56,7 +56,7 @@ export default function AdminSettings() {
           </div>
         </div>
         <motion.button whileTap={{ scale: 0.98 }} disabled={busy} type="submit"
-          className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#c6a15b] text-lg font-black text-neutral-900 shadow-lg shadow-[#c6a15b]/25 disabled:opacity-70 sm:w-auto sm:px-10">
+          className="btn btn-dark mt-6 w-full sm:w-auto">
           {busy ? <Spinner label="Saving…" /> : <><Save className="h-5 w-5" /> Save settings</>}
         </motion.button>
       </form>

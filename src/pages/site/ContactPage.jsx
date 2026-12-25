@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { MessageCircle, Phone } from 'lucide-react'
 import { api, fmtDateTime, telHref, waHref } from '../../api.js'
 import { FieldError, Spinner, inputCls, labelCls } from '../../components/ui.jsx'
-import { AREAS, Eyebrow, Reveal, useSite, waText, usePageTitle } from './shared.jsx'
+import { Reveal, usePageTitle, useSite, waText } from './shared.jsx'
 
 export default function ContactPage() {
   usePageTitle('Contact')
@@ -51,151 +51,87 @@ export default function ContactPage() {
     } finally { setSending(false) }
   }
 
-  const cards = [
-    {
-      icon: Phone, label: 'Call us', value: settings.phone, note: 'Fastest way to confirm a car',
-      href: telHref(settings.phone), external: false,
-    },
-    {
-      icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us',
-      note: 'Send your dates and flight number',
-      href: waHref(settings.whatsapp, waText(settings)), external: true,
-    },
-    ...(settings.email ? [{
-      icon: Mail, label: 'Email', value: settings.email, note: 'For longer rentals and questions',
-      href: `mailto:${settings.email}`, external: false,
-    }] : []),
-  ]
-
   return (
-    <>
-      <section className="border-b border-neutral-200 bg-white">
-        <div className="container-x py-8 lg:py-10">
-          <Reveal>
-            <Eyebrow>Contact</Eyebrow>
-            <h1 className="h1 mt-2">Talk to us directly</h1>
-            <p className="lead mt-2 max-w-2xl">
-              No sign-up and no app. Call or WhatsApp, tell us where you need the car,
-              and we will bring it to you. We usually reply within a few minutes during the day.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+    <section className="container-x pb-24 pt-14 md:pt-20">
+      <Reveal>
+        <p className="eyebrow">Contact</p>
+        <h1 className="h1 mt-3">Talk to us.</h1>
+        <p className="mt-3 text-neutral-600">{settings.serviceArea}. Open every day.</p>
+      </Reveal>
 
-      <section className="container-x py-10 lg:py-12">
-        <div className="grid items-start gap-8 lg:grid-cols-2">
-          <div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {cards.map((c, i) => (
-                <Reveal key={c.label} delay={i * 0.05}>
-                  <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="block h-full border border-neutral-200 bg-white p-5 hover:border-neutral-400">
-                    <c.icon className="h-5 w-5 text-[#9a7a3f]" strokeWidth={1.7} />
-                    <p className="meta-label mt-3">{c.label}</p>
-                    <p className="num mt-1 break-words text-lg font-bold leading-snug text-ink">{c.value}</p>
-                    <p className="meta mt-1">{c.note}</p>
-                  </a>
-                </Reveal>
-              ))}
-              <Reveal delay={0.1}>
-                <div className="h-full border border-neutral-200 bg-white p-5">
-                  <Clock className="h-5 w-5 text-[#9a7a3f]" strokeWidth={1.7} />
-                  <p className="meta-label mt-3">Hours</p>
-                  <p className="mt-1 text-lg font-bold leading-snug text-ink">Open every day</p>
-                  <p className="meta mt-1">Airport delivery and collection round the clock with prior booking.</p>
-                </div>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.12} className="mt-4 border border-neutral-200 bg-white p-5">
-              <div className="flex gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 flex-none text-[#9a7a3f]" strokeWidth={1.7} />
-                <div>
-                  <h2 className="h3">Where we deliver</h2>
-                  <p className="body-text mt-1">
-                    {settings.serviceArea}
-                    {settings.address && <><br />{settings.address}</>}
-                  </p>
-                  <ul className="mt-3 grid gap-y-2 sm:grid-cols-2">
-                    {AREAS.map((a) => (
-                      <li key={a} className="flex items-start gap-2 text-sm text-neutral-700">
-                        <span className="mt-[7px] h-1 w-1 flex-none bg-[#c6a15b]" /> {a}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="meta mt-3">
-                    Need delivery outside these areas? Ask on the call — for longer rentals we can usually work it out.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <img src="/images/airport-delivery.webp" width="1280" height="720"
-                alt="Rental car delivered at Calicut International Airport" loading="lazy" decoding="async"
-                className="mt-4 aspect-[16/8] w-full border border-neutral-200 object-cover" />
-            </Reveal>
+      <div className="mt-12 grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <div className="flex flex-col gap-3">
+            <a href={telHref(settings.phone)} className="btn btn-dark min-h-14 justify-between px-6 text-base">
+              <span className="flex items-center gap-3"><Phone className="h-5 w-5" /> Call us</span>
+              <span className="num font-semibold">{settings.phone}</span>
+            </a>
+            <a href={waHref(settings.whatsapp, waText(settings))} target="_blank" rel="noreferrer"
+              className="btn btn-whatsapp min-h-14 justify-between px-6 text-base">
+              <span className="flex items-center gap-3"><MessageCircle className="h-5 w-5" /> WhatsApp</span>
+              <span className="text-sm font-medium">Send your dates</span>
+            </a>
           </div>
+          {settings.email && (
+            <p className="mt-6 text-sm text-neutral-600">
+              Email: <a href={`mailto:${settings.email}`} className="text-link">{settings.email}</a>
+            </p>
+          )}
+          <div className="mt-10 overflow-hidden bg-cream">
+            <img
+              src="/images/fleet-lineup.webp"
+              alt="V4 Cab rental cars ready for delivery in Calicut"
+              loading="lazy" decoding="async"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+        </Reveal>
 
-          <Reveal delay={0.08}>
-            <form onSubmit={submit} noValidate className="border border-neutral-200 bg-white p-5 sm:p-6">
-              <h2 className="h2">Request a car</h2>
-              <p className="body-text mt-1.5">
-                Tell us what you need. Submitting opens WhatsApp with your details ready to
-                send, and saves your request with us. No payment now.
-              </p>
-              <div className="mt-6 space-y-4">
+        <Reveal delay={0.08}>
+          <form onSubmit={submit} noValidate>
+            <h2 className="text-xl font-semibold text-ink">Request a car</h2>
+            <p className="mt-1.5 text-sm text-neutral-500">We open WhatsApp with your details ready.</p>
+            <div className="mt-6 space-y-4">
+              <div>
+                <label htmlFor="ct-name" className={labelCls}>Your name</label>
+                <input id="ct-name" className={inputCls} value={form.name} onChange={set('name')}
+                  placeholder="Full name" autoComplete="name" />
+                <FieldError>{errors.name}</FieldError>
+              </div>
+              <div>
+                <label htmlFor="ct-phone" className={labelCls}>Phone / WhatsApp</label>
+                <input id="ct-phone" className={inputCls} value={form.phone} onChange={set('phone')}
+                  placeholder="+91 …" inputMode="tel" autoComplete="tel" />
+                <FieldError>{errors.phone}</FieldError>
+              </div>
+              <div>
+                <label htmlFor="ct-pickup" className={labelCls}>Deliver to</label>
+                <input id="ct-pickup" className={inputCls} value={form.pickup} onChange={set('pickup')}
+                  placeholder="Calicut Airport, home, hotel…" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="ct-name" className={labelCls}>Your name</label>
-                  <input id="ct-name" className={inputCls} value={form.name} onChange={set('name')}
-                    placeholder="Full name" autoComplete="name" />
-                  <FieldError>{errors.name}</FieldError>
+                  <label htmlFor="ct-when" className={labelCls}>From</label>
+                  <input id="ct-when" type="datetime-local" className={inputCls} value={form.travelAt} onChange={set('travelAt')} />
                 </div>
                 <div>
-                  <label htmlFor="ct-phone" className={labelCls}>Phone / WhatsApp number</label>
-                  <input id="ct-phone" className={inputCls} value={form.phone} onChange={set('phone')}
-                    placeholder="+91 …" inputMode="tel" autoComplete="tel" />
-                  <p className="meta mt-1">We call or message this number to confirm availability.</p>
-                  <FieldError>{errors.phone}</FieldError>
-                </div>
-                <div>
-                  <label htmlFor="ct-pickup" className={labelCls}>Deliver the car to</label>
-                  <input id="ct-pickup" className={inputCls} value={form.pickup} onChange={set('pickup')}
-                    placeholder="Calicut Airport, home, hotel…" />
-                  <p className="meta mt-1">Airport arrivals, home, hotel or office — anywhere in Calicut.</p>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label htmlFor="ct-when" className={labelCls}>Need it from</label>
-                    <input id="ct-when" type="datetime-local" className={inputCls} value={form.travelAt} onChange={set('travelAt')} />
-                  </div>
-                  <div>
-                    <label htmlFor="ct-days" className={labelCls}>Number of days</label>
-                    <input id="ct-days" type="number" min="1" max="60" className={inputCls}
-                      value={form.passengers} onChange={set('passengers')} />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="ct-note" className={labelCls}>Anything else? <span className="font-normal text-neutral-400">(optional)</span></label>
-                  <textarea id="ct-note" rows="3" className={inputCls} value={form.note} onChange={set('note')}
-                    placeholder="Which car you prefer, flight number, questions…" />
-                  <p className="meta mt-1">Flight number helps us time airport delivery exactly.</p>
+                  <label htmlFor="ct-days" className={labelCls}>Days</label>
+                  <input id="ct-days" type="number" min="1" max="60" className={inputCls}
+                    value={form.passengers} onChange={set('passengers')} />
                 </div>
               </div>
-              <button type="submit" disabled={sending} className="btn btn-whatsapp mt-6 w-full">
-                {sending ? <Spinner label="Sending…" /> : <><MessageCircle className="h-4 w-4" /> Send request on WhatsApp</>}
-              </button>
-              <a href={telHref(settings.phone)} className="btn btn-outline mt-2.5 w-full">
-                <Phone className="h-4 w-4" /> Or call {settings.phone}
-              </a>
-              <p className="meta mt-3 text-center">
-                We usually reply within a few minutes during the day. Final price is
-                confirmed on the call before delivery.
-              </p>
-            </form>
-          </Reveal>
-        </div>
-      </section>
-    </>
+              <div>
+                <label htmlFor="ct-note" className={labelCls}>Note <span className="font-normal text-neutral-400">(optional)</span></label>
+                <textarea id="ct-note" rows="2" className={inputCls} value={form.note} onChange={set('note')}
+                  placeholder="Which car, flight number…" />
+              </div>
+            </div>
+            <button type="submit" disabled={sending} className="btn btn-whatsapp mt-6 w-full">
+              {sending ? <Spinner label="Sending…" /> : <><MessageCircle className="h-4 w-4" /> Send on WhatsApp</>}
+            </button>
+          </form>
+        </Reveal>
+      </div>
+    </section>
   )
 }

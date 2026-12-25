@@ -5,7 +5,7 @@ export const spring = { type: 'spring', stiffness: 380, damping: 30 }
 export const softSpring = { type: 'spring', stiffness: 260, damping: 26 }
 
 export function Logo({ dark = false, size = 'md' }) {
-  const h = size === 'lg' ? 'h-12' : size === 'sm' ? 'h-9' : 'h-10'
+  const h = size === 'xl' ? 'w-[180px] h-auto' : size === 'lg' ? 'h-14' : size === 'sm' ? 'h-9' : 'h-11'
   return (
     <img
       src={dark ? '/brand/logo-white-1024.png' : '/brand/logo-dark-1024.png'}
@@ -48,12 +48,10 @@ export function Spinner({ label }) {
 
 export function VehicleSkeleton() {
   return (
-    <div className="border border-neutral-200 bg-white" aria-hidden="true">
-      <div className="skeleton aspect-[16/10] w-full" />
-      <div className="space-y-2.5 p-4">
-        <div className="skeleton h-4 w-2/3" /><div className="skeleton h-3.5 w-1/2" />
-        <div className="skeleton h-3.5 w-3/4" /><div className="skeleton h-10 w-full" />
-      </div>
+    <div aria-hidden="true">
+      <div className="skeleton aspect-[4/3] w-full" />
+      <div className="skeleton mt-4 h-5 w-2/3" />
+      <div className="skeleton mt-2 h-4 w-1/2" />
     </div>
   )
 }

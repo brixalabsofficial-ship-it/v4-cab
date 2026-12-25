@@ -71,11 +71,11 @@ export default function AdminVehicles() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black tracking-tight md:text-3xl">Vehicles</h1>
+          <h1 className="text-[22px] font-medium tracking-tight">Vehicles</h1>
           <p className="mt-1 text-neutral-500">Tap a status to update availability instantly.</p>
         </div>
         <button onClick={() => setEditing({ ...EMPTY })}
-          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#c6a15b] px-5 font-black text-neutral-900 shadow-md shadow-[#c6a15b]/30 active:scale-95 transition">
+          className="inline-flex min-h-11 items-center gap-2 bg-neutral-900 px-5 text-sm font-semibold text-white   transition">
           <Plus className="h-5 w-5" /> Add vehicle
         </button>
       </div>
@@ -89,7 +89,7 @@ export default function AdminVehicles() {
         <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by status">
           {[['all', 'All'], ...Object.entries(STATUS).map(([k, s]) => [k, s.label])].map(([k, label]) => (
             <button key={k} onClick={() => setStatusFilter(k)} aria-pressed={statusFilter === k}
-              className={`min-h-11 flex-none rounded-full px-4 font-bold transition active:scale-95 ${statusFilter === k ? 'bg-neutral-900 text-white' : 'bg-white ring-1 ring-neutral-200'}`}>
+              className={`min-h-11 flex-none px-4 font-medium transition  ${statusFilter === k ? 'bg-neutral-900 text-white' : 'bg-white border border-neutral-200'}`}>
               {label}
             </button>
           ))}
@@ -97,13 +97,13 @@ export default function AdminVehicles() {
       </div>
 
       {error ? (
-        <p className="mt-5 rounded-[4px] bg-rose-50 p-4 font-bold text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
+        <p className="mt-5 bg-rose-50 p-4 font-medium text-rose-700" role="alert">{error} <button className="underline" onClick={load}>Retry</button></p>
       ) : vehicles === null ? (
         <div className="mt-5 grid gap-3" aria-label="Loading vehicles">{[1, 2, 3].map((i) => <div key={i} className="skeleton h-36" />)}</div>
       ) : filtered.length === 0 ? (
-        <div className="mt-5 rounded-[4px] bg-white p-8 text-center border border-neutral-200">
+        <div className="mt-5 bg-white p-8 text-center border border-neutral-200">
           <Car className="mx-auto h-12 w-12 text-neutral-300" />
-          <p className="mt-3 text-lg font-black">No vehicles here</p>
+          <p className="mt-3 text-base font-semibold">No vehicles here</p>
           <p className="text-neutral-500">Add your first vehicle to show it on the website.</p>
         </div>
       ) : (
@@ -111,19 +111,19 @@ export default function AdminVehicles() {
           <AnimatePresence mode="popLayout">
             {filtered.map((v) => (
               <motion.li key={v.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
-                transition={softSpring} className={`rounded-[4px] bg-white p-4 border border-neutral-200 ${v.active ? '' : 'opacity-60'}`}>
+                transition={softSpring} className={` bg-white p-4 border border-neutral-200 ${v.active ? '' : 'opacity-60'}`}>
                 <div className="flex gap-3">
                   {v.imageUrl
-                    ? <img src={v.imageUrl} alt="" className="h-20 w-24 flex-none rounded-[4px] object-cover" loading="lazy" />
-                    : <span className="flex h-20 w-24 flex-none items-center justify-center rounded-[4px] bg-neutral-900"><Car className="h-9 w-9 text-[#c6a15b]" /></span>}
+                    ? <img src={v.imageUrl} alt="" className="h-20 w-24 flex-none object-cover" loading="lazy" />
+                    : <span className="flex h-20 w-24 flex-none items-center justify-center bg-neutral-900"><Car className="h-9 w-9 text-[#c6a15b]" /></span>}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-lg font-black">{v.name}</p>
+                    <p className="truncate text-base font-semibold">{v.name}</p>
                     <p className="text-sm font-semibold text-neutral-500">{v.type} • {v.seats} seats • {v.fuel} • {v.ac ? 'AC' : 'Non-AC'}</p>
-                    <p className="mt-0.5 font-black">{inr(v.pricePerDay)}/day <span className="text-sm font-semibold text-neutral-500">{v.kmPerDay} km/day • deposit {inr(v.deposit)}</span></p>
+                    <p className="mt-0.5 font-semibold">{inr(v.pricePerDay)}/day <span className="text-sm font-semibold text-neutral-500">{v.kmPerDay} km/day • deposit {inr(v.deposit)}</span></p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <StatusBadge status={v.status} pulse={pulseId === v.id} />
-                      {!v.active && <span className="rounded-full bg-neutral-200 px-2.5 py-1 text-xs font-black">Hidden from site</span>}
-                      {v.status !== 'available' && v.availableFrom && <span className="text-xs font-bold text-neutral-500">from {fmtDateTime(v.availableFrom)}</span>}
+                      {!v.active && <span className=" bg-neutral-200 px-2.5 py-1 text-xs font-semibold">Hidden from site</span>}
+                      {v.status !== 'available' && v.availableFrom && <span className="text-xs font-medium text-neutral-500">from {fmtDateTime(v.availableFrom)}</span>}
                     </div>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function AdminVehicles() {
                   {Object.entries(STATUS).map(([k, s]) => (
                     <button key={k} aria-pressed={v.status === k}
                       onClick={() => k === 'available' ? setStatus(v, k) : setStatusFor({ vehicle: v, status: k })}
-                      className={`flex min-h-11 items-center justify-center gap-1 rounded-[4px] px-1 text-[13px] font-black transition active:scale-95 ${v.status === k ? 'bg-neutral-900 text-[#c6a15b]' : 'bg-neutral-100 text-neutral-600'}`}>
+                      className={`flex min-h-11 items-center justify-center gap-1 px-1 text-[13px] font-semibold transition  ${v.status === k ? 'bg-neutral-900 text-[#c6a15b]' : 'bg-neutral-100 text-neutral-600'}`}>
                       {v.status === k && <Check className="h-4 w-4 flex-none" />}
                       <span className="truncate">{s.label.replace(' now', '')}</span>
                     </button>
@@ -140,11 +140,11 @@ export default function AdminVehicles() {
                 </div>
                 <div className="mt-2 flex gap-2">
                   <button onClick={() => setEditing({ ...v, availableFrom: toLocalInput(v.availableFrom) })}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#c6a15b]/20 font-black active:scale-95 transition">
+                    className="btn btn-outline flex-1">
                     <Pencil className="h-4 w-4" /> Edit
                   </button>
                   <button onClick={() => remove(v)} aria-label={`Delete ${v.name}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-rose-50 px-4 font-black text-rose-700 active:scale-95 transition">
+                    className="inline-flex min-h-11 items-center justify-center gap-2 bg-rose-50 px-4 font-semibold text-rose-700  transition">
                     <Trash2 className="h-4 w-4" /> Delete
                   </button>
                 </div>
@@ -182,10 +182,10 @@ function Sheet({ title, onClose, children }) {
       <motion.button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-neutral-950/60 backdrop-blur-sm"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
       <motion.div initial={{ y: 70, opacity: 0.6 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} transition={spring}
-        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-[2rem] bg-white p-5 shadow-2xl sm:rounded-[2rem]">
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto bg-white p-5  sm:">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-black">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100 active:scale-90 transition">
+          <h2 className="text-xl font-semibold">{title}</h2>
+          <button onClick={onClose} aria-label="Close" className="inline-flex h-11 w-11 items-center justify-center bg-neutral-100  transition">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -208,7 +208,7 @@ function StatusSheet({ vehicle, status, onClose, onSave }) {
           <input id="st-note" className={inputCls} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Back by evening" maxLength={200} /></div>
       </div>
       <button onClick={() => onSave(from ? new Date(from).toISOString() : '', note)}
-        className="mt-5 flex min-h-14 w-full items-center justify-center rounded-full bg-[#c6a15b] text-lg font-black text-neutral-900 active:scale-[0.98] transition">
+        className="btn btn-dark mt-5 w-full">
         Update status
       </button>
     </Sheet>
@@ -273,7 +273,7 @@ function VehicleForm({ initial, onClose, onSaved }) {
               <input aria-label="Photo link" className={inputCls} value={form.imageUrl} onChange={set('imageUrl')} placeholder="Paste an image link (https://…)" inputMode="url" />
             </F>
             {form.imageUrl && /^https?:\/\//.test(form.imageUrl) && (
-              <img src={form.imageUrl} alt="Vehicle preview" className="mt-2 h-36 w-full rounded-[4px] object-cover ring-1 ring-black/10" />
+              <img src={form.imageUrl} alt="Vehicle preview" className="mt-2 h-36 w-full object-cover border border-neutral-200" />
             )}
             <p className="mt-1.5 text-sm text-neutral-500">No photo? Leave blank — a clean placeholder shows instead.</p>
           </div>
@@ -291,10 +291,10 @@ function VehicleForm({ initial, onClose, onSaved }) {
             <F label="Status note">
               <input aria-label="Status note" className={inputCls} value={form.statusNote} onChange={set('statusNote')} placeholder="e.g. Booked for a wedding trip" maxLength={200} /></F>
           </div>
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[4px] bg-neutral-50 px-3 font-bold ring-1 ring-neutral-200">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 bg-neutral-50 px-3 font-medium border border-neutral-200">
             <input type="checkbox" className="h-5 w-5 accent-[#c6a15b]" checked={form.ac} onChange={set('ac')} /> AC vehicle
           </label>
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[4px] bg-neutral-50 px-3 font-bold ring-1 ring-neutral-200">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 bg-neutral-50 px-3 font-medium border border-neutral-200">
             <input type="checkbox" className="h-5 w-5 accent-[#c6a15b]" checked={form.active} onChange={set('active')} />
             <span className="inline-flex items-center gap-1.5">
               <CrossfadeIcon show={form.active} a={<EyeOff className="h-5 w-5" />} b={<Eye className="h-5 w-5" />} />
@@ -303,7 +303,7 @@ function VehicleForm({ initial, onClose, onSaved }) {
           </label>
         </div>
         <motion.button whileTap={{ scale: 0.98 }} disabled={busy} type="submit"
-          className="mt-5 flex min-h-14 w-full items-center justify-center rounded-full bg-[#c6a15b] text-lg font-black text-neutral-900 shadow-lg shadow-[#c6a15b]/25 disabled:opacity-70">
+          className="btn btn-dark mt-5 w-full">
           {busy ? <Spinner label="Saving…" /> : isNew ? 'Add vehicle' : 'Save changes'}
         </motion.button>
       </form>
